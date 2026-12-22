@@ -9,7 +9,7 @@
   const newId = () => (uid++).toString(36);
 
   function newPlayer(name) {
-    return { id: newId(), name, role: null, thinks: null, formerRole: null, dead: false, ghostVote: true, reminders: [], notes: '' };
+    return { id: newId(), name, role: null, thinks: null, formerRole: null, dead: false, ghostVote: true, reminders: [], notes: '', clientId: null };
   }
   const defaultName = n => t('player.default', { n });
 
@@ -61,6 +61,7 @@
     playerDialog: null,  // Spieler-ID
     charPick: null,      // { title, max, selected, filter(c), onDone(ids) }
     vote: null,          // ID der offenen Nominierung
+    invite: false,       // Dialog „Spieler einladen“
   });
 
   watch(state, () => {
@@ -244,9 +245,10 @@
   }
 
   function newGame(keepPlayers = true) {
-    const names = state.players.map(p => p.name);
+    const old = state.players.map(p => ({ name: p.name, clientId: p.clientId || null }));
     Object.assign(state, freshState());
-    if (keepPlayers) state.players = names.map(newPlayer);
+    // Namen und verbundene Handys bleiben erhalten
+    if (keepPlayers) state.players = old.map(o => Object.assign(newPlayer(o.name), { clientId: o.clientId }));
   }
 
   /* ---------- Phasen ---------- */

@@ -221,3 +221,25 @@ input, textarea { -webkit-user-select: text; user-select: text; }
 
 /* Lange Rollennamen (z. B. „Plantagenbesitzer“) dürfen umbrechen */
 .char-token .tok-name, .cp-name, .reminder-token .rem-label { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
+
+/* ---------- Spieler einladen (QR-Code) ---------- */
+.invite-grid { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 20px; align-items: start; }
+.qr-box { background: #fff; border-radius: 12px; padding: 8px; aspect-ratio: 1; transition: opacity .2s; }
+.qr-box svg { display: block; width: 100%; height: 100%; }
+.qr-box.off { opacity: .25; }
+.room-code { font-family: ui-monospace, Menlo, monospace; letter-spacing: .12em; color: #e6c766; }
+.url-box {
+  font-family: ui-monospace, Menlo, monospace; font-size: 13px; word-break: break-all;
+  background: rgba(255,255,255,.06); border-radius: 8px; padding: 8px 10px; -webkit-user-select: all; user-select: all;
+}
+@media (max-width: 640px) { .invite-grid { grid-template-columns: 1fr; } .qr-box { max-width: 280px; margin: 0 auto; } }
+
+/* ---------- Spieler-Handy ---------- */
+.player-app .v-main { height: auto; min-height: 100dvh; }
+.pl-wrap { max-width: 560px; margin: 0 auto; padding: 12px 12px 24px; }
+.pl-center { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 64px 16px; }
+.pl-role { cursor: pointer; }
+.pl-role-name { font-family: Georgia, serif; font-size: 28px; font-weight: 700; color: #f4ead2; }
+.pl-ability { font-size: 17px; line-height: 1.45; font-style: italic; }
+.pl-me { background: rgba(201, 162, 39, .12); border-radius: 8px; }
+.phone-slot { width: 40px; flex: none; }

@@ -132,6 +132,7 @@
           <v-card-title class="d-flex align-center">
             <v-icon icon="mdi-account-group" class="mr-2" /> {{ t('setup.players', { n }) }}
             <v-spacer />
+            <v-btn variant="tonal" prepend-icon="mdi-qrcode" class="mr-2" @click="S.ui.invite = true">{{ t('net.invite') }}</v-btn>
             <v-btn variant="tonal" prepend-icon="mdi-plus" :disabled="n >= 15" @click="addPlayer">{{ t('setup.addPlayer') }}</v-btn>
           </v-card-title>
           <v-card-subtitle class="text-wrap">{{ t('setup.orderHint1') }} <v-icon icon="mdi-drag" size="16" /> {{ t('setup.orderHint2') }}</v-card-subtitle>
@@ -146,6 +147,7 @@
               <v-text-field v-model="p.name" density="compact" hide-details variant="outlined" class="name-field" />
               <v-select :model-value="p.role" @update:model-value="setRole(p, $event)" :items="roleItems(p)" density="compact"
                         hide-details variant="outlined" :placeholder="t('setup.character')" clearable class="role-field" />
+              <phone-badge :player="p" />
               <v-btn icon="mdi-delete-outline" variant="text" size="small" color="error" :disabled="n <= 5" @click="removePlayer(i)" />
             </div>
             </transition-group>

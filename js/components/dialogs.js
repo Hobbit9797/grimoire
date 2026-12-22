@@ -238,10 +238,12 @@
 
   /* ---------- Almanach ---------- */
   Components.Almanac = {
+    // playerMode: Ansicht für Spieler-Handys – ohne „im Spiel“-Hinweise und Erzähler-Anweisungen
+    props: { playerMode: Boolean },
     data: () => ({ S, TYPES, q: '' }),
     computed: {
       list() {
-        const inPlay = new Set(S.state.players.map(p => p.role).concat(S.state.players.map(p => p.thinks)));
+        const inPlay = this.playerMode ? new Set() : new Set(S.state.players.map(p => p.role).concat(S.state.players.map(p => p.thinks)));
         const q = (this.q || '').toLowerCase();
         return CHARACTERS.filter(c => !q || c.name.toLowerCase().includes(q) || L(c.ability).toLowerCase().includes(q))
           .map(c => ({ c, inPlay: inPlay.has(c.id) }))
@@ -265,9 +267,11 @@
             <v-expansion-panel-text>
               <p class="font-italic mb-2">{{ L(e.c.ability) }}</p>
               <ul class="notes"><li v-for="n in L(e.c.notes)" :key="n">{{ n }}</li></ul>
+              <template v-if="!playerMode">
               <div v-if="e.c.first" class="mt-2"><b>{{ t('almanac.firstNight') }}:</b> {{ L(e.c.first) }}</div>
               <div v-if="e.c.other" class="mt-1"><b>{{ t('almanac.otherNights') }}:</b> {{ L(e.c.other) }}</div>
               <div v-if="e.c.reminders.length" class="mt-1"><b>{{ t('almanac.reminders') }}:</b> {{ e.c.reminders.map(S.remLabel).join(', ') }}</div>
+              </template>
             </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>

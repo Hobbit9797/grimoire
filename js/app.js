@@ -55,6 +55,7 @@
               </v-list>
             </v-menu>
             <v-btn icon="mdi-undo" :disabled="!S.history.stack.length" :title="t('app.undo')" @click="S.undo()" />
+            <invite-button />
             <info-menu />
             <v-btn v-if="isGame" :icon="S.ui.spyView ? 'mdi-incognito-off' : 'mdi-incognito'" :title="t(S.ui.spyView ? 'app.spyOff' : 'app.spyOn')" @click="S.ui.spyView = !S.ui.spyView" />
             <v-btn icon="mdi-eye-off" :title="t('app.hide')" @click="S.ui.hidden = true" />
@@ -119,6 +120,7 @@
         <vote-dialog />
         <prompt-dialog />
         <show-screen />
+        <invite-dialog />
 
         <div v-if="S.ui.hidden" class="hide-overlay" @click="S.ui.hidden = false">
           <v-icon icon="mdi-book-lock" size="96" />
@@ -150,7 +152,12 @@
     },
   });
 
-  const app = createApp(App);
+  // Spieler-Handy (über QR-Code geöffnet) oder Erzähler-Tablet?
+  const joinRoom = new URLSearchParams(location.search).get('join');
+  const isPlayer = !!(joinRoom && /^[a-z0-9]{4,16}$/.test(joinRoom));
+  if (isPlayer) Net.startClient(joinRoom); else Net.initHost();
+
+  const app = createApp(isPlayer ? Components.PlayerApp : App);
   app.use(vuetify);
   // In allen Templates verfügbar
   app.config.globalProperties.t = t;

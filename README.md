@@ -39,6 +39,26 @@ Der Spielstand wird automatisch im Browser gespeichert (`localStorage`).
 - **Spion-Ansicht** ohne Erzähler-Hilfen, **Grimoire verbergen**, **Rückgängig**, Almanach, Regeln, Protokoll.
 - **Sprache Deutsch / Englisch** (Titelleiste, „DE/EN“). Umschalten geht jederzeit, auch mitten im Spiel. Auf Deutsch werden eigene Rollennamen verwendet (z. B. Kannibale, Häuptling, Seherin), Außenseiter heißen „Fremde“; die Zuordnung steht in `NAMES_DE` in `js/data.js`.
 
+## Spieler-Handys (QR-Code)
+
+Im Aufbau auf **„Spieler einladen“** tippen (oder das QR-Symbol oben). Die Spieler scannen den QR-Code,
+tragen ihren Namen ein und landen damit in der Sitzliste. Im Spiel sehen sie auf dem Handy
+
+- ihre eigene Rolle (verdeckt, erst nach Antippen sichtbar; der Betrunkene sieht die Rolle, die er zu sein glaubt),
+- ob sie leben und ob sie ihre Geisterstimme noch haben,
+- den Stadtplatz (Sitzordnung, wer tot ist, Geisterstimmen),
+- den Almanach (ohne Erzähler-Hinweise) und die Kurzregeln.
+
+Technik: WebRTC über [PeerJS](https://peerjs.com). Der öffentliche PeerJS-Server vermittelt nur den
+Verbindungsaufbau; die Spieldaten gehen direkt zwischen Tablet und Handys. Alle Geräte brauchen dafür Internet.
+Jedes Handy bekommt nur seine eigene Rolle und öffentliche Infos.
+
+- Die Adresse muss für die Handys erreichbar sein: GitHub Pages o. ä. oder `http://<IP-des-Macs>:8000`,
+  nicht `localhost`.
+- Lädt das Tablet neu, verbinden sich die Handys von selbst wieder (gleicher Raum, gleicher QR-Code).
+- „Neuer Link“ erzeugt einen neuen Raum; alte QR-Codes werden ungültig.
+- Ein Handy-Symbol in der Spielerliste zeigt verbundene Spieler; antippen trennt das Handy vom Platz.
+
 ## Struktur
 
 ```
@@ -49,8 +69,10 @@ app/
   js/i18n.js            Sprachwahl: t('schlüssel'), L({ de, en })
   js/data.js            Charaktere (zweisprachig), Nachtreihenfolge, Verteilungstabelle, Vorschläge
   js/store.js           Spielzustand und Regeln
+  js/net.js             Verbindung Tablet <-> Handys (PeerJS/WebRTC)
+  js/player.js          Ansicht auf dem Spieler-Handy (index.html?join=<Raum>)
   js/components/*.js    Vue-Komponenten
   js/app.js             App-Shell und Vuetify-Theme
-  vendor/               Vue, Vuetify, MDI-Icons (lokal)
+  vendor/               Vue, Vuetify, MDI-Icons, PeerJS, qrcode-generator (lokal)
   sw.js, manifest.webmanifest, icon.svg   PWA
 ```
